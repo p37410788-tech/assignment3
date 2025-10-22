@@ -1,0 +1,149 @@
+/* 
+  STYLE.CSS — This file defines all visual and responsive aspects of the prototype. 
+  The minimalist layout reduces visual noise and aligns with Calm Technology principles 
+  by keeping the interface intuitive, quiet, and visually soft.
+*/
+
+:root {
+  /* Design tokens define consistent spacing, colors, and transitions */
+  --bg-transition-duration: 900ms;         /* Smooth background color changes encourage relaxation */
+  --quote-transition-duration: 600ms;      /* Gentle fade for quotes */
+  --max-width: 1100px;
+  --circle-size: 88px;
+  --circle-gap: 16px;
+  --panel-width: 340px;
+  --glass-blur: 8px;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* 
+  The base layout centers all content both vertically and horizontally 
+  to symbolically evoke balance and groundedness. 
+*/
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f5f7fb, #eef6ff);
+  transition: background var(--bg-transition-duration) ease;
+  color: #0b1320;
+  padding: 32px;
+}
+
+/* 
+  The main app grid divides the space between the interactive canvas (left)
+  and the informational panel (right), achieving visual balance and order.
+*/
+.app {
+  width: 100%;
+  max-width: var(--max-width);
+  display: grid;
+  grid-template-columns: 1fr var(--panel-width);
+  gap: 32px;
+  align-items: center;
+}
+
+/* 
+  The “canvas” area represents the calm, interactive zone. 
+  Soft shadows and transparency emulate the depth and softness found in nature.
+*/
+.canvas {
+  min-height: 420px;
+  border-radius: 18px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,0.65);
+  box-shadow: 0 10px 30px rgba(10,20,40,0.08);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+/* 
+  Typography choices support clarity and serenity. 
+  Smaller text contrasts gently with headings.
+*/
+h1 { margin: 0 0 8px 0; font-size: 20px; font-weight: 600; }
+p.lead { margin: 0 0 20px 0; color: #233b50; }
+
+/* 
+  Circle buttons encourage user engagement through color choice. 
+  The tactile shape implies friendliness and softness.
+*/
+.circles {
+  display: flex;
+  gap: var(--circle-gap);
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.circle-btn {
+  width: var(--circle-size);
+  height: var(--circle-size);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(10,20,40,0.08), inset 0 -6px 12px rgba(255,255,255,0.06);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.circle-btn:active { transform: scale(.96); }
+.circle-btn:focus { box-shadow: 0 0 0 4px rgba(0,123,255,0.12); }
+
+/* 
+  Quotes appear inside a softly rounded container to mimic comfort and reassurance.
+*/
+.quote-wrap {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  border-radius: 12px;
+}
+.quote {
+  font-size: 18px;
+  text-align: center;
+  line-height: 1.35;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 8px 20px rgba(15,25,40,0.06);
+  transition: opacity var(--quote-transition-duration) ease, transform var(--quote-transition-duration) ease;
+}
+
+/* 
+  The side panel serves as reflective content space for theory and explanation. 
+  Transparency connects it visually with the main canvas.
+*/
+.panel {
+  padding: 22px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.66), rgba(255,255,255,0.5));
+  box-shadow: 0 8px 28px rgba(12,22,36,0.06);
+  backdrop-filter: blur(var(--glass-blur));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.meta small { color: #3a556b; }
+.meta .hint { font-size: 13px; color: #2b475f; }
+footer { font-size: 12px; color: #23445a; opacity: 0.9; }
+
+/* 
+  Responsive design allows calm interaction across screen sizes,
+  reinforcing accessibility and inclusivity.
+*/
+@media (max-width: 980px) {
+  .app { grid-template-columns: 1fr; }
+  .panel { order: 2; wid

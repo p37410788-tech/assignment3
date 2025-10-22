@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Click Into Calm — Interactive Mindfulness Prototype</title>
+  <meta name="description" content="Click colored circles to change the page background and reveal short mindful quotes." />
+
+  <!-- External stylesheet separates structure and aesthetics, aligning with calm design principles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- 
+    The <main> element acts as the central structure of the experience.
+    The project focuses on reducing clutter and maintaining spatial balance, key to calm technology.
+  -->
+  <main class="app" id="app" role="main">
+
+    <!-- 
+      The interactive “canvas” area holds the clickable circles and mindfulness quotes. 
+      It represents the user’s direct interaction zone, designed with minimal distractions.
+    -->
+    <section class="canvas" aria-labelledby="title">
+      <div style="text-align:center">
+        <h1 id="title">Click Into Calm</h1>
+        <p class="lead">
+          Click a color to change the environment and reveal a short mindful prompt.
+        </p>
+      </div>
+
+      <!-- 
+        Circles are dynamic buttons generated via JavaScript. 
+        Their rounded shape encourages soft, non-threatening interaction (symbolic of harmony and balance). 
+      -->
+      <div class="circles" id="circles" aria-label="Color choices" role="toolbar"></div>
+
+      <!-- 
+        The quote section updates dynamically when the user clicks a color.
+        The aria-live attribute ensures accessibility by announcing text changes.
+      -->
+      <div class="quote-wrap" aria-live="polite">
+        <div class="quote" id="quote">Tap a color to begin.</div>
+      </div>
+    </section>
+
+    <!-- 
+      The right-hand panel provides context and reflective information about the design.
+      It reinforces transparency and educates the viewer about calm interaction design.
+    -->
+    <aside class="panel" aria-labelledby="panelLabel">
+      <div class="meta" id="panelLabel">
+        <strong>Prototype info</strong>
+        <small class="hint">Interaction: Click — Context: Mindfulness & calm technology</small>
+      </div>
+
+      <div>
+        <strong>How it works</strong>
+        <p>
+          Each click chooses a color palette and smoothly transitions the page background. 
+          A short quote fades in to invite reflection. No external libraries used.
+        </p>
+      </div>
+
+      <div>
+        <strong>Accessibility</strong>
+        <p>
+          Keyboard focusable circles, ARIA roles, and reduced-motion support are included 
+          to ensure inclusivity and sensory comfort.
+        </p>
+      </div>
+
+      <footer>
+        <small>
+          Tip: Use keyboard ↹ to focus a circle, press Enter or Space to activate.
+        </small>
+      </footer>
+    </aside>
+  </main>
+
+  <!-- External JavaScript for behavioral logic -->
+  <script src="script.js"></script>
+</body>
+</html>
